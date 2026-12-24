@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b26">
+<meta name="description" content="一份温柔的圣诞祝福">
+<title>圣诞快乐，宝贝</title>
+<style>
+:root{color-scheme:dark;--cream:#fff4df;--gold:#f6d58b;--red:#b83b43;--green:#173c32}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#285346 0,#153b32 42%,#091f1c 100%);color:var(--cream);display:grid;place-items:center;padding:22px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.75;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+.card{position:relative;width:min(100%,440px);padding:34px 25px 30px;text-align:center;border:1px solid #f6d58b66;border-radius:28px;background:linear-gradient(160deg,#ffffff13,#ffffff08);box-shadow:0 24px 80px #0005;backdrop-filter:blur(8px);overflow:hidden}
+.card:before,.card:after{content:"✦";position:absolute;color:#f6d58b88;font-size:18px}
+.card:before{top:18px;left:20px}.card:after{right:20px;bottom:18px}
+.eyebrow{letter-spacing:.28em;font-size:11px;color:var(--gold);margin:2px 0 18px}
+.tree{font-size:76px;line-height:1.2;filter:drop-shadow(0 8px 16px #0005);animation:sway 3.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+h1{font-family:"Songti SC","STSong",serif;font-size:clamp(29px,8vw,39px);font-weight:500;letter-spacing:.08em;margin:17px 0 12px;color:#fff5df}
+h1 span{color:var(--gold)}
+.rule{width:54px;height:1px;background:var(--gold);margin:20px auto}
+.message{font-size:16px;line-height:2;color:#f9eedc;letter-spacing:.04em;margin:0 auto;max-width:310px}
+.message strong{color:#ffe1a0;font-weight:600}
+.wish{margin:22px auto 0;color:#e7d5b5;font-size:13px;line-height:1.8}
+button{margin-top:26px;border:1px solid #f6d58b99;background:#f6d58b;color:#254237;border-radius:999px;padding:12px 24px;font-size:14px;font-weight:600;letter-spacing:.08em;box-shadow:0 7px 22px #0003;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
+.footer{margin-top:24px;color:#d6c7a7aa;font-size:11px;letter-spacing:.16em}
+.heart{display:inline-block;color:#ed9a9c;animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.sparkle{position:absolute;color:var(--gold);animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="card">
+  <div class="sparkle" style="top:72px;right:48px">✧</div>
+  <div class="sparkle" style="top:190px;left:34px;animation-delay:.7s">✦</div>
+  <div class="eyebrow">MERRY CHRISTMAS · 2026</div>
+  <div class="tree" aria-hidden="true">🎄</div>
+  <h1>圣诞快乐，<span>宝贝</span></h1>
+  <div class="rule"></div>
+  <p class="message">愿冬日的每一片雪花，<br>都带着温柔落在你身边。<br><strong>祝我的宝贝天天开心，</strong><br>有数不尽的小惊喜，<br>也有被爱包围的每一天。</p>
+  <p class="wish">愿你眼里有光，心中有暖，<br>想要的都拥有，得不到的都释怀。</p>
+  <button id="wishBtn" type="button">收下这份圣诞祝福 ✨</button>
+  <div class="footer">WITH LOVE <span class="heart">♥</span> ALWAYS</div>
+</main>
+<script>
+(function(){
+  const box=document.getElementById('snow');
+  for(let i=0;i<34;i++){
+    const f=document.createElement('span');f.className='flake';f.textContent=i%5===0?'✦':'❄';
+    f.style.left=(Math.random()*100)+'%';
+    f.style.animationDuration=(7+Math.random()*10)+'s';
+    f.style.animationDelay=(-Math.random()*16)+'s';
+    f.style.fontSize=(9+Math.random()*12)+'px';
+    box.appendChild(f);
+  }
+  document.getElementById('wishBtn').addEventListener('click',function(){
+    this.textContent='祝福已送达 ♥';
+    this.setAttribute('aria-label','祝福已送达');
+    if(navigator.vibrate) navigator.vibrate(25);
+  });
+})();
+</script>
+</body>
+</html>
